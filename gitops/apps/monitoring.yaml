@@ -21,6 +21,27 @@ spec:
           enabled: false
         kubeProxy:
           enabled: false
+        prometheus:
+          prometheusSpec:
+            resources:
+              requests:
+                cpu: 25m
+                memory: 512Mi
+              limits:
+                memory: 1Gi
+        grafana:
+          resources:
+            requests:
+              cpu: 25m
+              memory: 320Mi
+            limits:
+              memory: 512Mi
+          sidecar:
+            resources:
+              requests:
+                memory: 96Mi
+              limits:
+                memory: 192Mi
   destination:
     server: https://kubernetes.default.svc
     namespace: monitoring
