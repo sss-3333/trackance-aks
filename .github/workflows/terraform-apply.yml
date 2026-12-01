@@ -55,6 +55,12 @@ jobs:
           helm upgrade --install argocd argo/argo-cd \
             --namespace argocd --create-namespace \
             --version 10.14.0 \
+            --set controller.resources.requests.cpu=50m \
+            --set controller.resources.requests.memory=640Mi \
+            --set controller.resources.limits.memory=1Gi \
+            --set repoServer.resources.requests.cpu=10m \
+            --set repoServer.resources.requests.memory=128Mi \
+            --set repoServer.resources.limits.memory=256Mi \
             --wait
           kubectl apply -f ../gitops/root.yaml
       

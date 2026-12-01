@@ -17,3 +17,9 @@ spec:
           image: trackanceaksacr.azurecr.io/trackance:3d9d545d8fe9a0cacb4d0413341f54b1376289f2
           ports:
             - containerPort: 3000
+          resources:
+            requests:
+              cpu: 10m
+              memory: 48Mi
+            limits:
+              memory: 128Mi
