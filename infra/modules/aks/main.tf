@@ -33,6 +33,11 @@ resource "azurerm_kubernetes_cluster" "this" {
     dns_service_ip      = "172.16.0.10"
   }
 
+  # Key Vault CSI driver, so apps can mount their Key Vault secrets with workload identity
+  key_vault_secrets_provider {
+    secret_rotation_enabled = true
+  }
+
   azure_active_directory_role_based_access_control {
     azure_rbac_enabled = true
     tenant_id          = data.azurerm_client_config.current.tenant_id
