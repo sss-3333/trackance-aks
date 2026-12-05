@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: trackance
-          image: trackanceaksacr.azurecr.io/trackance:3d9d545d8fe9a0cacb4d0413341f54b1376289f2
+          image: trackanceaksacr.azurecr.io/trackance:ee6287a7bf7797c39479c6bcebcc990cd4d47177
           ports:
             - containerPort: 3000
           resources:
