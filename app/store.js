@@ -3,9 +3,9 @@
 // writes the whole file back on every change. Fine for a demo app with
 // a handful of projects — not built for concurrent heavy writes.
 //
-// Note: on ECS/Fargate this file resets on every task restart/redeploy,
-// since containers are ephemeral. That's an accepted tradeoff for this
-// project (see plan notes) — not a bug.
+// Note: on AKS this file resets every time the pod restarts or is
+// redeployed, since containers are ephemeral and there's no persistent
+// volume. That's an accepted tradeoff for this project, not a bug.
 
 const fs = require('fs');
 const path = require('path');
